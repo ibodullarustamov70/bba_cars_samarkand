@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BBA CARS Samarqand — Elektromobillar va Zamonaviy Avtomobillar Saloni</title>
+  <meta name="description" content="BBA CARS Samarqand — Li Auto, BYD, Dongfeng, Aeolus va Deepal avtomobillari. Rasmiy kafolat, bank ishtirokisiz 0% muddatli to'lov va professional servis.">
+  <meta name="keywords" content="BBA CARS, Samarqand elektromobil, Li Auto L9, BYD Qin L, Aeolus L7, muddatli to'lov, avtosalon Samarqand, rassrochka">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="BBA CARS Samarqand — Zamonaviy Avtomobillar Saloni">
+  <meta property="og:description" content="Samarqandda yangi avlod elektromobillari va gibridlar. 0% bank ishtirokisiz qulay muddatli to'lov.">
+  <meta property="og:image" content="assets/hero_showroom.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Unbounded & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Battery Charge Indicator -->
+  <div id="chargebar"></div>
+
+  <!-- Header -->
+  <header id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" onclick="scrollToSection('hero')">
+        BBA <span>CARS</span>
+        <span class="sub-city">Samarqand</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#popular" onclick="scrollToSection('popular')" data-i18n="popular_eyebrow">Modellar</a>
+        <a href="#catalog" onclick="scrollToSection('catalog')" data-i18n="nav_catalog">Katalog</a>
+        <a href="#financing" onclick="scrollToSection('financing')" data-i18n="nav_calc">Muddatli to'lov</a>
+        <a href="#advantages" onclick="scrollToSection('advantages')" data-i18n="nav_advantages">Afzalliklar</a>
+        <a href="#showroom" onclick="scrollToSection('showroom')" data-i18n="nav_showroom">Avtosalon</a>
+        <a href="#lead" onclick="scrollToSection('lead')" data-i18n="nav_contacts">Kontaktlar</a>
+      </nav>
+
+      <div class="header-right">
+        <!-- Compare Badge Button -->
+        <button class="compare-badge-btn" onclick="openCompareModal()" title="Taqqoslash">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+          <span class="count" id="compareCount" style="display:none;">0</span>
+        </button>
+
+        <!-- Trilingual Language Switcher -->
+        <div class="lang-switch">
+          <button data-lang="uz" class="active">UZ</button>
+          <button data-lang="ru">RU</button>
+          <button data-lang="en">EN</button>
+        </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobileMenu">
+    <button class="close-x" id="closeMenuBtn" aria-label="Close Menu">&times;</button>
+    <a href="#popular" onclick="scrollToSection('popular')" data-i18n="popular_eyebrow">Modellar</a>
+    <a href="#catalog" onclick="scrollToSection('catalog')" data-i18n="nav_catalog">Katalog</a>
+    <a href="#financing" onclick="scrollToSection('financing')" data-i18n="nav_calc">Muddatli to'lov</a>
+    <a href="#advantages" onclick="scrollToSection('advantages')" data-i18n="nav_advantages">Afzalliklar</a>
+    <a href="#showroom" onclick="scrollToSection('showroom')" data-i18n="nav_showroom">Avtosalon</a>
+    <a href="#lead" onclick="scrollToSection('lead')" style="color:var(--gold)" data-i18n="cta_consult">Konsultatsiya olish</a>
+    
+    <div style="margin-top:20px; display:flex; gap:12px;">
+      <a href="tel:+998885590440" class="btn btn-gold btn-sm" style="font-size:14px;">+998 88 559 04 40</a>
+    </div>
+  </div>
+
+  <main id="app">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-media">
+        <img src="assets/hero_showroom.jpg" alt="BBA CARS Samarqand Luxury Showroom">
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <div class="eyebrow reveal in" data-i18n="hero_badge">BBA CARS SAMARQAND — RASMIY SALON</div>
+        <h1 class="reveal in" data-i18n="hero_title">
+          Zamonaviy avtomobillar.<br>Harakatning <span class="accent">yangi darajasi.</span>
+        </h1>
+        <p class="sub reveal in" data-i18n="hero_sub">
+          Samarqandda eng so'nggi avlod elektromobillari va gibridlar. To'g'ridan-to'g'ri import, kafolat va bank ishtirokisiz qulay muddatli to'lov.
+        </p>
+
+        <div class="hero-ctas reveal in">
+          <button class="btn btn-gold btn-lg" onclick="scrollToSection('lead')">
+            <span data-i18n="cta_consult">Konsultatsiya olish</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="scrollToSection('catalog')">
+            <span data-i18n="cta_catalog">Katalogni ko'rish</span>
+          </button>
+        </div>
+
+        <!-- Quick Filter Pills -->
+        <div class="hero-quick-filters reveal in">
+          <button class="filter-pill active" data-filter="all" data-i18n="quick_filter_all">Barchasi</button>
+          <button class="filter-pill" data-filter="popular" data-i18n="quick_filter_popular">🔥 Mashhur modellar</button>
+          <button class="filter-pill" data-filter="ev" data-i18n="quick_filter_ev">Toza Elektr (EV)</button>
+          <button class="filter-pill" data-filter="erev" data-i18n="quick_filter_erev">EREV Gibrid</button>
+          <button class="filter-pill" data-filter="phev" data-i18n="quick_filter_phev">PHEV Gibrid</button>
+          <button class="filter-pill" data-filter="suv" data-i18n="quick_filter_suv">Krossoverlar</button>
+          <button class="filter-pill" data-filter="sedan" data-i18n="quick_filter_sedan">Sedanlar</button>
+        </div>
+
+        <!-- Key Stats Counter -->
+        <div class="hero-stats reveal in">
+          <div class="hero-stat">
+            <b>7</b>
+            <span data-i18n="hero_stat_models">Mashhur modellar</span>
+          </div>
+          <div class="hero-stat">
+            <b>0%</b>
+            <span data-i18n="hero_stat_bank">Bank ishtirokisiz</span>
+          </div>
+          <div class="hero-stat">
+            <b>36</b>
+            <span data-i18n="hero_stat_term">Oygacha muddatli to'lov</span>
+          </div>
+          <div class="hero-stat">
+            <b>100%</b>
+            <span data-i18n="hero_stat_warranty">Rasmiy kafolat va servis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== POPULAR MODELS ==================== -->
+    <section id="popular">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="popular_eyebrow">MASHHUR MODELLAR</div>
+            <h2 data-i18n="popular_title">Samarqandda eng ko'p tanlanadigan avtomobillar</h2>
+          </div>
+          <p data-i18n="popular_sub">Shaharda va trassada sinovdan o'tgan, eng yaxshi narx-sifat mutanosibligiga ega modellar.</p>
+        </div>
+
+        <div class="cars-grid reveal" id="popularGrid"></div>
+
+        <div style="text-align:center; margin-top:40px;" class="reveal">
+          <button class="btn btn-outline btn-lg" onclick="scrollToSection('catalog')">
+            <span data-i18n="cta_view_all_catalog">Barcha modellarni ko'rish</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPLETE CATALOG ==================== -->
+    <section id="catalog" style="background: var(--bg-dark); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="catalog_eyebrow">BBA CARS KATALOGI</div>
+            <h2 data-i18n="catalog_title">O'zingizga mos avtomobilni tanlang</h2>
+          </div>
+          <p data-i18n="catalog_sub">Real texnik parametrlar, fotosuratlar va qulay to'lov rejalari bilan tanishing.</p>
+        </div>
+
+        <!-- Catalog Toolbar: Search & Filters -->
+        <div class="catalog-toolbar reveal">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="catalogSearch" placeholder="Model yoki brend nomini kiriting..." data-i18n-placeholder="search_placeholder">
+          </div>
+
+          <div class="filter-groups">
+            <select class="custom-select" id="filterBrand">
+              <option value="all">Barcha brendlar</option>
+              <option value="Li Auto">Li Auto</option>
+              <option value="BYD">BYD</option>
+              <option value="Dongfeng">Dongfeng</option>
+              <option value="Aeolus">Aeolus</option>
+              <option value="Deepal">Deepal</option>
+            </select>
+
+            <select class="custom-select" id="filterEngine">
+              <option value="all">Barcha dvigatellar</option>
+              <option value="ev">Toza Elektr (BEV)</option>
+              <option value="erev">Gibrid (EREV)</option>
+              <option value="phev">PHEV Gibrid</option>
+            </select>
+
+            <select class="custom-select" id="filterSort">
+              <option value="default" data-i18n="sort_default">Ommabopligi bo'yicha</option>
+              <option value="price_asc" data-i18n="sort_price_asc">Narx: arzonroqdan</option>
+              <option value="price_desc" data-i18n="sort_price_desc">Narx: qimmatroqdan</option>
+              <option value="power_desc" data-i18n="sort_power_desc">Quvvati: eng kuchlilar</option>
+              <option value="range_desc" data-i18n="sort_range_desc">Masofa: eng uzoq yuradiganlar</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="cars-grid reveal" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INSTALLMENT CALCULATOR ==================== -->
+    <section id="financing">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="fin_eyebrow">MUDDATLI TO'LOV KALKULYATORI</div>
+            <h2 data-i18n="fin_title">Avtomobilingiz — o'ylaganingizdan ancha yaqinroq</h2>
+          </div>
+          <p data-i18n="fin_sub">O'zingizga ma'qul avtomobil narxi, boshlang'ich to'lov foizi va muddatni tanlang. Hisob-kitob darhol ko'rsatiladi.</p>
+        </div>
+
+        <div class="fin-calculator-wrap reveal">
+          <div>
+            <!-- Car Selection Dropdown -->
+            <div class="field">
+              <label data-i18n="fin_car_select">Avtomobilni tanlang:</label>
+              <select class="custom-select" id="calcCarSelect" style="width:100%;">
+                <!-- Dynamic car list from js -->
+              </select>
+            </div>
+
+            <!-- Price Input -->
+            <div class="field">
+              <label>
+                <span data-i18n="fin_price_label">Avtomobil narxi:</span>
+                <b id="calcPriceOut">$32,000</b>
+              </label>
+              <input type="number" id="calcPriceInput" value="32000" min="5000" max="200000" step="500">
+            </div>
+
+            <!-- Down Payment Slider -->
+            <div class="field">
+              <label>
+                <span data-i18n="fin_down_label">Boshlang'ich to'lov:</span>
+                <b id="calcDownPctOut">30%</b>
+              </label>
+              <input type="range" id="calcDownSlider" min="20" max="70" value="30" step="1">
+            </div>
+
+            <!-- Repayment Term Selector -->
+            <div class="field">
+              <label data-i18n="fin_term_label">To'lov muddati:</label>
+              <div class="term-options-grid">
+                <button class="term-btn" data-term="6">6 <span data-i18n="fin_months">oy</span></button>
+                <button class="term-btn active" data-term="12">12 <span data-i18n="fin_months">oy</span></button>
+                <button class="term-btn" data-term="24">24 <span data-i18n="fin_months">oy</span></button>
+                <button class="term-btn" data-term="36">36 <span data-i18n="fin_months">oy</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculation Live Output -->
+          <div class="calc-results-card">
+            <div class="calc-result-grid">
+              <div class="calc-res-item highlight">
+                <span data-i18n="fin_res_monthly">Taxminiy oylik to'lov</span>
+                <b id="resMonthlyPayment">$1,867</b>
+              </div>
+              <div class="calc-res-item">
+                <span data-i18n="fin_res_down">Boshlang'ich to'lov</span>
+                <b id="resDownAmount">$9,600</b>
+              </div>
+              <div class="calc-res-item">
+                <span data-i18n="fin_res_remain">To'lanadigan qoldiq</span>
+                <b id="resRemainAmount">$22,400</b>
+              </div>
+              <div class="calc-res-item">
+                <span data-i18n="fin_res_term">Tanlangan muddat</span>
+                <b id="resTermMonths">12 oy</b>
+              </div>
+            </div>
+
+            <p class="calc-disclaimer" data-i18n="fin_disclaimer">
+              Eslatma: Ko'rsatilgan hisob-kitob dastlabki hisoblanadi. Yakuniy to'lov grafigi BBA CARS menejeri bilan shartnoma tuzishda tasdiqlanadi.
+            </p>
+
+            <button class="btn btn-gold btn-lg" onclick="scrollToSection('lead')">
+              <span data-i18n="cta_personal">Shaxsiy to'lov rejasini olish</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHY BBA CARS ==================== -->
+    <section id="advantages">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="adv_eyebrow">NEGA BBA CARS SAMARQAND?</div>
+            <h2 data-i18n="adv_title">Mijozlarimiz bizni nima uchun tanlaydi</h2>
+          </div>
+        </div>
+
+        <div class="adv-grid reveal">
+          <div class="adv-item">
+            <div class="adv-num">01</div>
+            <h4 data-i18n="adv1_title">To'g'ridan-to'g'ri import va kafolat</h4>
+            <p data-i18n="adv1_desc">Xitoyning eng nufuzli ishlab chiqaruvchilaridan to'g'ridan-to'g'ri yetkazib berish, bojxona rasmiylashtiruvi va rasmiy kafolat.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-num">02</div>
+            <h4 data-i18n="adv2_title">0% Bank ishtirokisiz muddatli to'lov</h4>
+            <p data-i18n="adv2_desc">Bank kreditlarisiz, ortiqcha foiz va byurokratiyasiz. Faqat pasport bilan to'g'ridan-to'g'ri salondan qulay to'lov rejasi.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-num">03</div>
+            <h4 data-i18n="adv3_title">Samarqanddagi rasmiy shourum</h4>
+            <p data-i18n="adv3_desc">Avtomobillarni ko'rish, salonga o'tirib sinab ko'rish va malakali mutaxassislardan to'liq ma'lumot olish imkoniyati.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-num">04</div>
+            <h4 data-i18n="adv4_title">Tez yetkazib berish va servis</h4>
+            <p data-i18n="adv4_desc">Mavjud avtomobillarni 1 kunda rasmiylashtirish yoki buyurtma asosida eng qisqa muddatda Samarqandga yetkazish.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-num">05</div>
+            <h4 data-i18n="adv5_title">Multi-brend tanlov erkinligi</h4>
+            <p data-i18n="adv5_desc">Li Auto, BYD, Dongfeng, Deepal va Aeolus — barcha yetakchi brendlar bir joyda.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-num">06</div>
+            <h4 data-i18n="adv6_title">Sovg'alar va tayyor xizmatlar</h4>
+            <p data-i18n="adv6_desc">Har bir xaridorga zaryadlash stansiyasi, original gilamchalar yoki qo'shimcha qulayliklar taqdim etiladi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOWROOM & MAP ==================== -->
+    <section id="showroom" style="background: var(--bg-dark); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="showroom_eyebrow">SHOURUM VA MANZIL</div>
+            <h2 data-i18n="showroom_title">Samarqanddagi avtosalonimizga marhamat</h2>
+          </div>
+          <p data-i18n="showroom_sub">Salonga kelib yangi avtomobillarni shaxsan ko'ring, kofe ichib menejerlarimiz bilan suhbatlashing yoki test-drayv qiling.</p>
+        </div>
+
+        <div class="showroom-wrap reveal">
+          <div class="showroom-info-card">
+            <div class="contact-meta-list">
+              <div class="contact-meta-item">
+                <div class="contact-meta-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="contact-meta-text">
+                  <span data-i18n="showroom_address_title">Bizning manzil:</span>
+                  <b data-i18n="showroom_address_val">Samarqand shahri, Ibn Sino ko'chasi, 104-uy</b>
+                </div>
+              </div>
+
+              <div class="contact-meta-item">
+                <div class="contact-meta-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="contact-meta-text">
+                  <span data-i18n="showroom_hours_title">Ish vaqti:</span>
+                  <b>Har kuni: 09:00 — 20:00</b>
+                </div>
+              </div>
+
+              <div class="contact-meta-item">
+                <div class="contact-meta-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="contact-meta-text">
+                  <span data-i18n="showroom_phone_title">Aloqa telefoni:</span>
+                  <b style="color:var(--gold-light); font-size:18px;">+998 88 559 04 40</b>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+              <a href="https://yandex.uz/maps/?ll=66.963826%2C39.671456&z=17&pt=66.963826%2C39.671456%2Cpm2rdm" target="_blank" rel="noopener" class="btn btn-gold btn-sm">
+                <span data-i18n="showroom_yandex_btn">Yandex Xaritada ochish</span>
+              </a>
+              <a href="https://t.me/bba_cars_samarqand" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                <span data-i18n="cta_telegram">Telegram orqali bog'lanish</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Samarqand Map Container -->
+          <div class="showroom-map-container">
+            <div class="map-location-tag">
+              <div class="pin-dot"></div>
+              <div>
+                <b>BBA CARS SAMARQAND</b>
+                <span data-i18n="showroom_address_val">Samarqand shahri, Ibn Sino ko'chasi, 104-uy</span>
+              </div>
+            </div>
+            <iframe 
+              src="https://yandex.uz/map-widget/v1/?ll=66.963826%2C39.671456&z=17&pt=66.963826%2C39.671456%2Cpm2rdm" 
+              width="100%" 
+              height="100%" 
+              frameborder="0" 
+              allowfullscreen="true"
+              title="BBA CARS Samarqand Location Map - Ibn Sino 104">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEAD CONSULTATION FORM ==================== -->
+    <section id="lead" class="lead-section">
+      <div class="container">
+        <div class="lead-card reveal">
+          <div class="eyebrow center" data-i18n="lead_eyebrow">BEPUL KONSULTATSIYA</div>
+          <h2 data-i18n="lead_title">Menejerdan to'liq ma'lumot oling</h2>
+          <p class="sub" data-i18n="lead_sub">Telefon raqamingizni qoldiring — 10 daqiqa ichida sizga qo'ng'iroq qilib, narxlar, mavjud ranglar va to'lov shartlarini batafsil tushuntiramiz.</p>
+
+          <form class="lead-form" id="leadForm">
+            <div class="field" style="margin-bottom:0;">
+              <label data-i18n="lead_name_label">Ismingiz</label>
+              <input type="text" id="leadName" required autocomplete="name" placeholder="Masalan: Jasur" data-i18n-placeholder="lead_name_ph">
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label data-i18n="lead_phone_label">Telefon raqamingiz</label>
+              <input type="tel" id="leadPhone" required autocomplete="tel" placeholder="+998 88 559 04 40">
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label data-i18n="lead_car_label">Sizni qaysi model qiziqtiryapti?</label>
+              <select class="custom-select" id="leadCarSelect" style="width:100%;">
+                <!-- Injected via js -->
+              </select>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label data-i18n="lead_payment_label">To'lov shakli:</label>
+              <div class="radio-pills-group">
+                <div class="radio-pill">
+                  <input type="radio" name="leadPayment" id="payInstall" value="installment" checked>
+                  <label for="payInstall" data-i18n="lead_payment_install">Muddatli to'lov (Rassrochka)</label>
+                </div>
+                <div class="radio-pill">
+                  <input type="radio" name="leadPayment" id="payCash" value="cash">
+                  <label for="payCash" data-i18n="lead_payment_cash">To'liq to'lov</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label data-i18n="lead_method_label">Qayerda javob beraylik?</label>
+              <div class="radio-pills-group" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="radio-pill">
+                  <input type="radio" name="leadMethod" id="methPhone" value="phone" checked>
+                  <label for="methPhone">Telefon</label>
+                </div>
+                <div class="radio-pill">
+                  <input type="radio" name="leadMethod" id="methTg" value="telegram">
+                  <label for="methTg">Telegram</label>
+                </div>
+                <div class="radio-pill">
+                  <input type="radio" name="leadMethod" id="methWa" value="whatsapp">
+                  <label for="methWa">WhatsApp</label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-lg" style="width:100%; margin-top:8px;">
+              <span data-i18n="lead_submit_btn">Konsultatsiya uchun jo'natish</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <div class="lead-success-message" id="leadSuccess">
+            <div class="success-icon-wrap">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 data-i18n="lead_success_title" style="font-size:24px; margin-bottom:8px;">Arizangiz qabul qilindi!</h3>
+            <p data-i18n="lead_success_sub" style="color:var(--text-muted); font-size:15px; margin-bottom:24px;">Rahmat! BBA CARS Samarqand menejeri tez orada siz bilan bog'lanadi.</p>
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('leadForm').style.display='flex'; document.getElementById('leadSuccess').classList.remove('show');">Yana ariza qoldirish</button>
+          </div>
+
+          <div style="margin-top:32px; padding-top:24px; border-top:1px solid var(--line);">
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;" data-i18n="lead_direct_or">Yoki darhol qo'ng'iroq qiling yoki Telegram orqali yozing:</p>
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+              <a href="tel:+998885590440" class="btn btn-outline btn-sm">+998 88 559 04 40</a>
+              <a href="https://t.me/bba_cars_samarqand" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Telegram @bba_cars_samarqand</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="foot-col">
+          <div class="logo" style="margin-bottom:14px;">
+            BBA <span>CARS</span>
+            <span class="sub-city">Samarqand</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:13.5px; line-height:1.6; max-width:340px;" data-i18n="footer_desc">
+            BBA CARS Samarqand — O'zbekistonda zamonaviy elektromobillar va gibrid avtomobillar bo'yicha ishonchli hamkoringiz.
+          </p>
+          <div class="foot-social">
+            <a href="https://t.me/bba_cars_samarqand" target="_blank" rel="noopener" aria-label="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="https://instagram.com/bba_cars_samarqand" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="tel:+998885590440" aria-label="Phone Call">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h4 data-i18n="footer_quick_links">Bo'limlar</h4>
+          <a href="#popular" onclick="scrollToSection('popular')" data-i18n="popular_eyebrow">Modellar</a>
+          <a href="#catalog" onclick="scrollToSection('catalog')" data-i18n="nav_catalog">Katalog</a>
+          <a href="#financing" onclick="scrollToSection('financing')" data-i18n="nav_calc">Muddatli to'lov</a>
+          <a href="#advantages" onclick="scrollToSection('advantages')" data-i18n="nav_advantages">Afzalliklar</a>
+          <a href="#showroom" onclick="scrollToSection('showroom')" data-i18n="nav_showroom">Avtosalon</a>
+        </div>
+
+        <div class="foot-col">
+          <h4 data-i18n="footer_models_title">Mashhur brendlar</h4>
+          <a href="#catalog" onclick="selectBrandFilter('Li Auto')">Li Auto</a>
+          <a href="#catalog" onclick="selectBrandFilter('BYD')">BYD</a>
+          <a href="#catalog" onclick="selectBrandFilter('Dongfeng')">Dongfeng</a>
+          <a href="#catalog" onclick="selectBrandFilter('Aeolus')">Aeolus</a>
+          <a href="#catalog" onclick="selectBrandFilter('Deepal')">Changan Deepal</a>
+        </div>
+
+        <div class="foot-col">
+          <h4 data-i18n="footer_contacts_title">Aloqa va manzil</h4>
+          <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:8px;" data-i18n="footer_address_val">Samarqand shahri, Ibn Sino ko'chasi, 104-uy</p>
+          <a href="tel:+998885590440" style="color:var(--gold-light); font-size:16px; font-weight:700; margin-bottom:8px; display:inline-block;">+998 88 559 04 40</a>
+          <p style="color:var(--text-muted); font-size:12px;">Har kuni: 09:00 — 20:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 BBA CARS Samarqand. Barcha huquqlar himoyalangan.</span>
+        <span data-i18n="footer_tag" style="color:var(--gold-light)">Premium Automotive Experience</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE STICKY BAR ==================== -->
+  <div id="stickyBar">
+    <a href="tel:+998885590440">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-i18n="sticky_call">Qo'ng'iroq</span>
+    </a>
+    <a href="https://t.me/bba_cars_samarqand" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <span data-i18n="sticky_tg">Telegram</span>
+    </a>
+    <button onclick="scrollToSection('catalog')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span data-i18n="sticky_catalog">Katalog</span>
+    </button>
+    <button onclick="scrollToSection('financing')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg>
+      <span data-i18n="sticky_calc">Kalkulyator</span>
+    </button>
+    <button class="highlight-tab" onclick="scrollToSection('lead')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span data-i18n="sticky_lead">Ariza</span>
+    </button>
+  </div>
+
+  <!-- ==================== CAR QUICK VIEW MODAL ==================== -->
+  <div class="modal-backdrop" id="carModal">
+    <div class="modal-window">
+      <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      <div id="modalCarDetails"></div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPARE MODAL ==================== -->
+  <div class="modal-backdrop" id="compareModal">
+    <div class="modal-window" style="max-width:1050px;">
+      <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+      <div id="compareModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function selectBrandFilter(brand) {
+      const select = document.getElementById('filterBrand');
+      if (select) {
+        select.value = brand;
+        activeBrandFilter = brand;
+        renderCatalog();
+        scrollToSection('catalog');
+      }
+    }
+  </script>
+</body>
+</html>
